@@ -2,7 +2,16 @@ import axios from 'axios';
 
 const API = axios.create({
   baseURL: 'http://localhost:5000/api',
-  withCredentials: true // needed to send/receive cookies (refresh token)
+  withCredentials: true
+});
+
+// Attach token from localStorage to every request
+API.interceptors.request.use((config) => {
+  const token = localStorage.getItem('accessToken');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
 });
 
 export default API;
