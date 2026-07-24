@@ -6,6 +6,10 @@ import Signup from './pages/Signup';
 import AdminDashboard from './pages/AdminDashboard';
 import ManageStudents from './pages/ManageStudents';
 import ManageFaculty from './pages/ManageFaculty';
+import FacultyDashboard from './pages/FacultyDashboard';
+import MarkAttendance from './pages/MarkAttendance';
+import StudentDashboard from './pages/StudentDashboard';
+import MyAttendance from './pages/MyAttendance';
 import ProtectedRoute from './components/ProtectedRoute';
 import DashboardLayout from './components/DashboardLayout';
 
@@ -30,6 +34,30 @@ function App() {
             <Route index element={<AdminDashboard />} />
             <Route path="students" element={<ManageStudents />} />
             <Route path="faculty" element={<ManageFaculty />} />
+          </Route>
+
+          <Route
+            path="/faculty-dashboard"
+            element={
+              <ProtectedRoute allowedRole="faculty">
+                <DashboardLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<FacultyDashboard />} />
+            <Route path="mark-attendance" element={<MarkAttendance />} />
+          </Route>
+
+          <Route
+            path="/student-dashboard"
+            element={
+              <ProtectedRoute allowedRole="student">
+                <DashboardLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<StudentDashboard />} />
+            <Route path="attendance" element={<MyAttendance />} />
           </Route>
         </Routes>
       </BrowserRouter>

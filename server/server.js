@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
+const attendanceRoutes = require('./routes/attendanceRoutes');
 require('dotenv').config();
 
 const authRoutes = require('./routes/authRoutes');
@@ -20,6 +21,7 @@ app.use(cookieParser());
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/attendance', attendanceRoutes);
 
 // Test route
 app.get('/', (req, res) => {
