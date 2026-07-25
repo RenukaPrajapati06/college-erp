@@ -8,6 +8,7 @@ require('dotenv').config();
 const authRoutes = require('./routes/authRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const marksRoutes = require('./routes/marksRoutes');
+const timetableRoutes = require('./routes/timetableRoutes');
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/attendance', attendanceRoutes);
 app.use('/api/marks', marksRoutes);
+app.use('/api/timetable', timetableRoutes);
 
 // Test route
 app.get('/', (req, res) => {

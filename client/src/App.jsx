@@ -14,6 +14,8 @@ import ProtectedRoute from './components/ProtectedRoute';
 import DashboardLayout from './components/DashboardLayout';
 import EnterMarks from './pages/EnterMarks';
 import MyMarks from './pages/MyMarks';
+import ManageTimetable from './pages/ManageTimetable';
+import ViewTimetable from './pages/ViewTimetable';
 
 function App() {
   return (
@@ -36,6 +38,7 @@ function App() {
             <Route index element={<AdminDashboard />} />
             <Route path="students" element={<ManageStudents />} />
             <Route path="faculty" element={<ManageFaculty />} />
+            <Route path="timetable" element={<ManageTimetable />} />
           </Route>
 
           <Route
@@ -49,6 +52,7 @@ function App() {
             <Route index element={<FacultyDashboard />} />
             <Route path="mark-attendance" element={<MarkAttendance />} />
             <Route path="enter-marks" element={<EnterMarks />} />
+            <Route path="timetable" element={<ViewTimetable />} />
           </Route>
 
           <Route
@@ -62,6 +66,7 @@ function App() {
             <Route index element={<StudentDashboard />} />
             <Route path="attendance" element={<MyAttendance />} />
             <Route path="marks" element={<MyMarks />} />
+            <Route path="timetable" element={<ViewTimetable />} />
           </Route>
         </Routes>
       </BrowserRouter>
