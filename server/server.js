@@ -10,6 +10,7 @@ const adminRoutes = require('./routes/adminRoutes');
 const marksRoutes = require('./routes/marksRoutes');
 const timetableRoutes = require('./routes/timetableRoutes');
 const noticeRoutes = require('./routes/noticeRoutes');
+const assignmentRoutes = require('./routes/assignmentRoutes');
 
 const app = express();
 
@@ -28,6 +29,7 @@ app.use('/api/attendance', attendanceRoutes);
 app.use('/api/marks', marksRoutes);
 app.use('/api/timetable', timetableRoutes);
 app.use('/api/notices', noticeRoutes);
+app.use('/api/assignments', assignmentRoutes);
 
 // Test route
 app.get('/', (req, res) => {
