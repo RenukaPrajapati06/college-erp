@@ -23,6 +23,7 @@ const DashboardLayout = () => {
       <Link to="/admin-dashboard/students" style={{ color: 'white', textDecoration: 'none' }}>Students</Link>
       <Link to="/admin-dashboard/faculty" style={{ color: 'white', textDecoration: 'none' }}>Faculty</Link>
       <Link to="/admin-dashboard/timetable" style={{ color: 'white', textDecoration: 'none' }}>Timetable</Link>
+      <Link to="/admin-dashboard/notices" style={{ color: 'white', textDecoration: 'none' }}>Notices</Link>
     </>
   )}
   {user?.role === 'faculty' && (
@@ -31,6 +32,7 @@ const DashboardLayout = () => {
     <Link to="/faculty-dashboard/mark-attendance" style={{ color: 'white', textDecoration: 'none' }}>Mark Attendance</Link>
     <Link to="/faculty-dashboard/enter-marks" style={{ color: 'white', textDecoration: 'none' }}>Enter Marks</Link>
     <Link to="/faculty-dashboard/timetable" style={{ color: 'white', textDecoration: 'none' }}>Timetable</Link>
+    <Link to="/faculty-dashboard/notices" style={{ color: 'white', textDecoration: 'none' }}>Notices</Link>
   </>
 )}
 {user?.role === 'student' && (
@@ -39,6 +41,7 @@ const DashboardLayout = () => {
     <Link to="/student-dashboard/attendance" style={{ color: 'white', textDecoration: 'none' }}>My Attendance</Link>
     <Link to="/student-dashboard/marks" style={{ color: 'white', textDecoration: 'none' }}>My Marks</Link>
     <Link to="/student-dashboard/timetable" style={{ color: 'white', textDecoration: 'none' }}>Timetable</Link>
+    <Link to="/student-dashboard/notices" style={{ color: 'white', textDecoration: 'none' }}>Notices</Link>
   </>
 )}
 </nav>

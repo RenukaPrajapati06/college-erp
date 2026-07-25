@@ -16,6 +16,7 @@ import EnterMarks from './pages/EnterMarks';
 import MyMarks from './pages/MyMarks';
 import ManageTimetable from './pages/ManageTimetable';
 import ViewTimetable from './pages/ViewTimetable';
+import Notices from './pages/Notices';
 
 function App() {
   return (
@@ -39,6 +40,7 @@ function App() {
             <Route path="students" element={<ManageStudents />} />
             <Route path="faculty" element={<ManageFaculty />} />
             <Route path="timetable" element={<ManageTimetable />} />
+            <Route path="notices" element={<Notices />} />
           </Route>
 
           <Route
@@ -53,6 +55,7 @@ function App() {
             <Route path="mark-attendance" element={<MarkAttendance />} />
             <Route path="enter-marks" element={<EnterMarks />} />
             <Route path="timetable" element={<ViewTimetable />} />
+            <Route path="notices" element={<Notices />} />
           </Route>
 
           <Route
@@ -67,6 +70,7 @@ function App() {
             <Route path="attendance" element={<MyAttendance />} />
             <Route path="marks" element={<MyMarks />} />
             <Route path="timetable" element={<ViewTimetable />} />
+            <Route path="notices" element={<Notices />} />
           </Route>
         </Routes>
       </BrowserRouter>
