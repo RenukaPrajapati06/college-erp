@@ -25,17 +25,19 @@ const DashboardLayout = () => {
     </>
   )}
   {user?.role === 'faculty' && (
-    <>
-      <Link to="/faculty-dashboard" style={{ color: 'white', textDecoration: 'none' }}>Dashboard</Link>
-      <Link to="/faculty-dashboard/mark-attendance" style={{ color: 'white', textDecoration: 'none' }}>Mark Attendance</Link>
-    </>
-  )}
-  {user?.role === 'student' && (
-    <>
-      <Link to="/student-dashboard" style={{ color: 'white', textDecoration: 'none' }}>Dashboard</Link>
-      <Link to="/student-dashboard/attendance" style={{ color: 'white', textDecoration: 'none' }}>My Attendance</Link>
-    </>
-  )}
+  <>
+    <Link to="/faculty-dashboard" style={{ color: 'white', textDecoration: 'none' }}>Dashboard</Link>
+    <Link to="/faculty-dashboard/mark-attendance" style={{ color: 'white', textDecoration: 'none' }}>Mark Attendance</Link>
+    <Link to="/faculty-dashboard/enter-marks" style={{ color: 'white', textDecoration: 'none' }}>Enter Marks</Link>
+  </>
+)}
+{user?.role === 'student' && (
+  <>
+    <Link to="/student-dashboard" style={{ color: 'white', textDecoration: 'none' }}>Dashboard</Link>
+    <Link to="/student-dashboard/attendance" style={{ color: 'white', textDecoration: 'none' }}>My Attendance</Link>
+    <Link to="/student-dashboard/marks" style={{ color: 'white', textDecoration: 'none' }}>My Marks</Link>
+  </>
+)}
 </nav>
         <button onClick={handleLogout} style={{ marginTop: '40px', padding: '8px 16px' }}>
           Logout

@@ -12,6 +12,8 @@ import StudentDashboard from './pages/StudentDashboard';
 import MyAttendance from './pages/MyAttendance';
 import ProtectedRoute from './components/ProtectedRoute';
 import DashboardLayout from './components/DashboardLayout';
+import EnterMarks from './pages/EnterMarks';
+import MyMarks from './pages/MyMarks';
 
 function App() {
   return (
@@ -46,6 +48,7 @@ function App() {
           >
             <Route index element={<FacultyDashboard />} />
             <Route path="mark-attendance" element={<MarkAttendance />} />
+            <Route path="enter-marks" element={<EnterMarks />} />
           </Route>
 
           <Route
@@ -58,6 +61,7 @@ function App() {
           >
             <Route index element={<StudentDashboard />} />
             <Route path="attendance" element={<MyAttendance />} />
+            <Route path="marks" element={<MyMarks />} />
           </Route>
         </Routes>
       </BrowserRouter>
