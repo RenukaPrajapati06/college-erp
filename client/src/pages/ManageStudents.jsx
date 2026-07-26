@@ -10,6 +10,12 @@ const ManageStudents = () => {
     rollNumber: '', department: '', semester: '', section: '', admissionYear: ''
   });
 
+  // Search / filter / pagination states
+  const [searchTerm, setSearchTerm] = useState('');
+  const [departmentFilter, setDepartmentFilter] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const rowsPerPage = 5;
+
   const fetchStudents = async () => {
     try {
       const res = await API.get('/admin/students');
@@ -51,6 +57,25 @@ const ManageStudents = () => {
     }
   };
 
+  // Filter students by search term (name or roll number) and department
+  const filteredStudents = students.filter((s) => {
+    const matchesSearch =
+      s.userId?.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      s.rollNumber?.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesDept = departmentFilter ? s.department === departmentFilter : true;
+    return matchesSearch && matchesDept;
+  });
+
+  // Unique department list for filter dropdown
+  const departments = [...new Set(students.map((s) => s.department).filter(Boolean))];
+
+  // Pagination logic
+  const totalPages = Math.ceil(filteredStudents.length / rowsPerPage);
+  const paginatedStudents = filteredStudents.slice(
+    (currentPage - 1) * rowsPerPage,
+    currentPage * rowsPerPage
+  );
+
   return (
     <div>
       <h2>Manage Students</h2>
@@ -73,6 +98,24 @@ const ManageStudents = () => {
         </form>
       )}
 
+      {/* Search + Filter bar */}
+      <div style={{ display: 'flex', gap: '10px', marginBottom: '15px' }}>
+        <input
+          placeholder="Search by name or roll number..."
+          value={searchTerm}
+          onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
+          style={{ flex: 1, padding: '8px' }}
+        />
+        <select
+          value={departmentFilter}
+          onChange={(e) => { setDepartmentFilter(e.target.value); setCurrentPage(1); }}
+          style={{ padding: '8px' }}
+        >
+          <option value="">All Departments</option>
+          {departments.map((d) => <option key={d} value={d}>{d}</option>)}
+        </select>
+      </div>
+
       <table border="1" cellPadding="8" style={{ borderCollapse: 'collapse', width: '100%' }}>
         <thead>
           <tr>
@@ -85,7 +128,10 @@ const ManageStudents = () => {
           </tr>
         </thead>
         <tbody>
-          {students.map((s) => (
+          {paginatedStudents.length === 0 && (
+            <tr><td colSpan="6" style={{ textAlign: 'center' }}>No students found</td></tr>
+          )}
+          {paginatedStudents.map((s) => (
             <tr key={s._id}>
               <td>{s.userId?.name}</td>
               <td>{s.userId?.email}</td>
@@ -99,6 +145,25 @@ const ManageStudents = () => {
           ))}
         </tbody>
       </table>
+
+      {/* Pagination controls */}
+      {totalPages > 1 && (
+        <div style={{ marginTop: '15px', display: 'flex', gap: '8px', alignItems: 'center' }}>
+          <button
+            disabled={currentPage === 1}
+            onClick={() => setCurrentPage((p) => p - 1)}
+          >
+            Previous
+          </button>
+          <span>Page {currentPage} of {totalPages}</span>
+          <button
+            disabled={currentPage === totalPages}
+            onClick={() => setCurrentPage((p) => p + 1)}
+          >
+            Next
+          </button>
+        </div>
+      )}
     </div>
   );
 };

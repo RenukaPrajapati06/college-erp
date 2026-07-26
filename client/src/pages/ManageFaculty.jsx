@@ -10,6 +10,11 @@ const ManageFaculty = () => {
     department: '', subjectsAssigned: '', designation: ''
   });
 
+  const [searchTerm, setSearchTerm] = useState('');
+  const [departmentFilter, setDepartmentFilter] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const rowsPerPage = 5;
+
   const fetchFaculty = async () => {
     try {
       const res = await API.get('/admin/faculty');
@@ -55,6 +60,20 @@ const ManageFaculty = () => {
     }
   };
 
+  const filteredFaculty = faculty.filter((f) => {
+    const matchesSearch = f.userId?.name?.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesDept = departmentFilter ? f.department === departmentFilter : true;
+    return matchesSearch && matchesDept;
+  });
+
+  const departments = [...new Set(faculty.map((f) => f.department).filter(Boolean))];
+
+  const totalPages = Math.ceil(filteredFaculty.length / rowsPerPage);
+  const paginatedFaculty = filteredFaculty.slice(
+    (currentPage - 1) * rowsPerPage,
+    currentPage * rowsPerPage
+  );
+
   return (
     <div>
       <h2>Manage Faculty</h2>
@@ -75,6 +94,23 @@ const ManageFaculty = () => {
         </form>
       )}
 
+      <div style={{ display: 'flex', gap: '10px', marginBottom: '15px' }}>
+        <input
+          placeholder="Search by name..."
+          value={searchTerm}
+          onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
+          style={{ flex: 1, padding: '8px' }}
+        />
+        <select
+          value={departmentFilter}
+          onChange={(e) => { setDepartmentFilter(e.target.value); setCurrentPage(1); }}
+          style={{ padding: '8px' }}
+        >
+          <option value="">All Departments</option>
+          {departments.map((d) => <option key={d} value={d}>{d}</option>)}
+        </select>
+      </div>
+
       <table border="1" cellPadding="8" style={{ borderCollapse: 'collapse', width: '100%' }}>
         <thead>
           <tr>
@@ -87,7 +123,10 @@ const ManageFaculty = () => {
           </tr>
         </thead>
         <tbody>
-          {faculty.map((f) => (
+          {paginatedFaculty.length === 0 && (
+            <tr><td colSpan="6" style={{ textAlign: 'center' }}>No faculty found</td></tr>
+          )}
+          {paginatedFaculty.map((f) => (
             <tr key={f._id}>
               <td>{f.userId?.name}</td>
               <td>{f.userId?.email}</td>
@@ -101,6 +140,14 @@ const ManageFaculty = () => {
           ))}
         </tbody>
       </table>
+
+      {totalPages > 1 && (
+        <div style={{ marginTop: '15px', display: 'flex', gap: '8px', alignItems: 'center' }}>
+          <button disabled={currentPage === 1} onClick={() => setCurrentPage((p) => p - 1)}>Previous</button>
+          <span>Page {currentPage} of {totalPages}</span>
+          <button disabled={currentPage === totalPages} onClick={() => setCurrentPage((p) => p + 1)}>Next</button>
+        </div>
+      )}
     </div>
   );
 };
