@@ -76,76 +76,99 @@ const ManageFaculty = () => {
 
   return (
     <div>
-      <h2>Manage Faculty</h2>
-      <button onClick={() => setShowForm(!showForm)} style={{ marginBottom: '20px', padding: '8px 16px' }}>
-        {showForm ? 'Cancel' : '+ Add Faculty'}
-      </button>
+      <div className="flex justify-between items-center mb-6">
+        <h2 className="text-2xl font-bold text-slate-800">Manage Faculty</h2>
+        <button
+          onClick={() => setShowForm(!showForm)}
+          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition"
+        >
+          {showForm ? 'Cancel' : '+ Add Faculty'}
+        </button>
+      </div>
 
       {showForm && (
-        <form onSubmit={handleSubmit} style={{ marginBottom: '30px', display: 'grid', gap: '10px', maxWidth: '400px' }}>
-          <input name="name" placeholder="Name" value={formData.name} onChange={handleChange} required />
-          <input name="email" type="email" placeholder="Email" value={formData.email} onChange={handleChange} required />
-          <input name="password" type="password" placeholder="Password" value={formData.password} onChange={handleChange} required />
-          <input name="phone" placeholder="Phone" value={formData.phone} onChange={handleChange} />
-          <input name="department" placeholder="Department" value={formData.department} onChange={handleChange} required />
-          <input name="subjectsAssigned" placeholder="Subjects (comma separated)" value={formData.subjectsAssigned} onChange={handleChange} />
-          <input name="designation" placeholder="Designation" value={formData.designation} onChange={handleChange} />
-          <button type="submit">Save Faculty</button>
+        <form onSubmit={handleSubmit} className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 grid grid-cols-2 gap-4 mb-6 max-w-2xl">
+          <input name="name" placeholder="Name" value={formData.name} onChange={handleChange} required className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input name="email" type="email" placeholder="Email" value={formData.email} onChange={handleChange} required className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input name="password" type="password" placeholder="Password" value={formData.password} onChange={handleChange} required className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input name="phone" placeholder="Phone" value={formData.phone} onChange={handleChange} className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input name="department" placeholder="Department" value={formData.department} onChange={handleChange} required className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input name="subjectsAssigned" placeholder="Subjects (comma separated)" value={formData.subjectsAssigned} onChange={handleChange} className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input name="designation" placeholder="Designation" value={formData.designation} onChange={handleChange} className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 col-span-2" />
+          <button type="submit" className="col-span-2 bg-green-600 hover:bg-green-700 text-white py-2.5 rounded-lg font-medium transition">
+            Save Faculty
+          </button>
         </form>
       )}
 
-      <div style={{ display: 'flex', gap: '10px', marginBottom: '15px' }}>
+      <div className="flex gap-3 mb-4">
         <input
           placeholder="Search by name..."
           value={searchTerm}
           onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
-          style={{ flex: 1, padding: '8px' }}
+          className="flex-1 px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
         <select
           value={departmentFilter}
           onChange={(e) => { setDepartmentFilter(e.target.value); setCurrentPage(1); }}
-          style={{ padding: '8px' }}
+          className="px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
         >
           <option value="">All Departments</option>
           {departments.map((d) => <option key={d} value={d}>{d}</option>)}
         </select>
       </div>
 
-      <table border="1" cellPadding="8" style={{ borderCollapse: 'collapse', width: '100%' }}>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Department</th>
-            <th>Subjects</th>
-            <th>Designation</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {paginatedFaculty.length === 0 && (
-            <tr><td colSpan="6" style={{ textAlign: 'center' }}>No faculty found</td></tr>
-          )}
-          {paginatedFaculty.map((f) => (
-            <tr key={f._id}>
-              <td>{f.userId?.name}</td>
-              <td>{f.userId?.email}</td>
-              <td>{f.department}</td>
-              <td>{f.subjectsAssigned?.join(', ')}</td>
-              <td>{f.designation}</td>
-              <td>
-                <button onClick={() => handleDelete(f._id)}>Delete</button>
-              </td>
+      <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <table className="w-full text-sm">
+          <thead className="bg-slate-100 text-slate-600 text-left">
+            <tr>
+              <th className="px-4 py-3">Name</th>
+              <th className="px-4 py-3">Email</th>
+              <th className="px-4 py-3">Department</th>
+              <th className="px-4 py-3">Subjects</th>
+              <th className="px-4 py-3">Designation</th>
+              <th className="px-4 py-3">Actions</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {paginatedFaculty.length === 0 && (
+              <tr><td colSpan="6" className="text-center py-6 text-slate-400">No faculty found</td></tr>
+            )}
+            {paginatedFaculty.map((f) => (
+              <tr key={f._id} className="border-t border-slate-100 hover:bg-slate-50">
+                <td className="px-4 py-3">{f.userId?.name}</td>
+                <td className="px-4 py-3">{f.userId?.email}</td>
+                <td className="px-4 py-3">{f.department}</td>
+                <td className="px-4 py-3">{f.subjectsAssigned?.join(', ')}</td>
+                <td className="px-4 py-3">{f.designation}</td>
+                <td className="px-4 py-3">
+                  <button onClick={() => handleDelete(f._id)} className="text-red-600 hover:text-red-800 font-medium">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       {totalPages > 1 && (
-        <div style={{ marginTop: '15px', display: 'flex', gap: '8px', alignItems: 'center' }}>
-          <button disabled={currentPage === 1} onClick={() => setCurrentPage((p) => p - 1)}>Previous</button>
-          <span>Page {currentPage} of {totalPages}</span>
-          <button disabled={currentPage === totalPages} onClick={() => setCurrentPage((p) => p + 1)}>Next</button>
+        <div className="flex gap-3 items-center mt-4">
+          <button
+            disabled={currentPage === 1}
+            onClick={() => setCurrentPage((p) => p - 1)}
+            className="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm disabled:opacity-40"
+          >
+            Previous
+          </button>
+          <span className="text-sm text-slate-600">Page {currentPage} of {totalPages}</span>
+          <button
+            disabled={currentPage === totalPages}
+            onClick={() => setCurrentPage((p) => p + 1)}
+            className="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm disabled:opacity-40"
+          >
+            Next
+          </button>
         </div>
       )}
     </div>

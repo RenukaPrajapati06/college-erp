@@ -51,15 +51,16 @@ const Notices = () => {
 
   return (
     <div>
-      <h2>Notices</h2>
+      <h2 className="text-2xl font-bold text-slate-800 mb-6">Notices</h2>
 
       {canPost && (
-        <form onSubmit={handleSubmit} style={{ marginBottom: '30px', display: 'grid', gap: '10px', maxWidth: '500px' }}>
+        <form onSubmit={handleSubmit} className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 grid gap-4 mb-6 max-w-lg">
           <input
             placeholder="Notice Title"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             required
+            className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <textarea
             placeholder="Description"
@@ -67,34 +68,44 @@ const Notices = () => {
             onChange={(e) => setDescription(e.target.value)}
             required
             rows={3}
+            className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
-          <select value={targetRole} onChange={(e) => setTargetRole(e.target.value)}>
+          <select
+            value={targetRole}
+            onChange={(e) => setTargetRole(e.target.value)}
+            className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
             <option value="all">Everyone</option>
             <option value="student">Students only</option>
             <option value="faculty">Faculty only</option>
           </select>
-          <button type="submit">Post Notice</button>
+          <button type="submit" className="bg-green-600 hover:bg-green-700 text-white py-2.5 rounded-lg font-medium transition">
+            Post Notice
+          </button>
         </form>
       )}
 
-      <div>
-        {notices.length === 0 && <p>No notices yet.</p>}
+      <div className="space-y-4 max-w-2xl">
+        {notices.length === 0 && <p className="text-slate-400">No notices yet.</p>}
         {notices.map((n) => (
-          <div key={n._id} style={{ border: '1px solid #ccc', padding: '15px', marginBottom: '10px', borderRadius: '6px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <h4 style={{ margin: 0 }}>{n.title}</h4>
-              <span style={{ fontSize: '12px', color: '#666' }}>
+          <div key={n._id} className="bg-white border border-slate-200 rounded-xl shadow-sm p-5">
+            <div className="flex justify-between items-start">
+              <h4 className="font-semibold text-slate-800">{n.title}</h4>
+              <span className="text-xs text-slate-400">
                 {new Date(n.createdAt).toLocaleDateString()}
               </span>
             </div>
-            <p style={{ margin: '8px 0' }}>{n.description}</p>
-            <small style={{ color: '#666' }}>
+            <p className="text-slate-600 mt-2">{n.description}</p>
+            <p className="text-xs text-slate-400 mt-3">
               Posted by: {n.postedBy?.name} ({n.postedBy?.role}) — Target: {n.targetRole}
-            </small>
+            </p>
             {(user?.role === 'admin' || n.postedBy?._id === user?.id) && (
-              <div style={{ marginTop: '8px' }}>
-                <button onClick={() => handleDelete(n._id)}>Delete</button>
-              </div>
+              <button
+                onClick={() => handleDelete(n._id)}
+                className="text-red-600 hover:text-red-800 text-sm font-medium mt-3"
+              >
+                Delete
+              </button>
             )}
           </div>
         ))}

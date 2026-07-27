@@ -78,87 +78,98 @@ const ManageStudents = () => {
 
   return (
     <div>
-      <h2>Manage Students</h2>
-      <button onClick={() => setShowForm(!showForm)} style={{ marginBottom: '20px', padding: '8px 16px' }}>
-        {showForm ? 'Cancel' : '+ Add Student'}
-      </button>
+      <div className="flex justify-between items-center mb-6">
+        <h2 className="text-2xl font-bold text-slate-800">Manage Students</h2>
+        <button
+          onClick={() => setShowForm(!showForm)}
+          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition"
+        >
+          {showForm ? 'Cancel' : '+ Add Student'}
+        </button>
+      </div>
 
       {showForm && (
-        <form onSubmit={handleSubmit} style={{ marginBottom: '30px', display: 'grid', gap: '10px', maxWidth: '400px' }}>
-          <input name="name" placeholder="Name" value={formData.name} onChange={handleChange} required />
-          <input name="email" type="email" placeholder="Email" value={formData.email} onChange={handleChange} required />
-          <input name="password" type="password" placeholder="Password" value={formData.password} onChange={handleChange} required />
-          <input name="phone" placeholder="Phone" value={formData.phone} onChange={handleChange} />
-          <input name="rollNumber" placeholder="Roll Number" value={formData.rollNumber} onChange={handleChange} required />
-          <input name="department" placeholder="Department" value={formData.department} onChange={handleChange} required />
-          <input name="semester" type="number" placeholder="Semester" value={formData.semester} onChange={handleChange} required />
-          <input name="section" placeholder="Section" value={formData.section} onChange={handleChange} />
-          <input name="admissionYear" type="number" placeholder="Admission Year" value={formData.admissionYear} onChange={handleChange} />
-          <button type="submit">Save Student</button>
+        <form onSubmit={handleSubmit} className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 grid grid-cols-2 gap-4 mb-6 max-w-2xl">
+          <input name="name" placeholder="Name" value={formData.name} onChange={handleChange} required className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input name="email" type="email" placeholder="Email" value={formData.email} onChange={handleChange} required className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input name="password" type="password" placeholder="Password" value={formData.password} onChange={handleChange} required className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input name="phone" placeholder="Phone" value={formData.phone} onChange={handleChange} className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input name="rollNumber" placeholder="Roll Number" value={formData.rollNumber} onChange={handleChange} required className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input name="department" placeholder="Department" value={formData.department} onChange={handleChange} required className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input name="semester" type="number" placeholder="Semester" value={formData.semester} onChange={handleChange} required className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input name="section" placeholder="Section" value={formData.section} onChange={handleChange} className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input name="admissionYear" type="number" placeholder="Admission Year" value={formData.admissionYear} onChange={handleChange} className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <button type="submit" className="col-span-2 bg-green-600 hover:bg-green-700 text-white py-2.5 rounded-lg font-medium transition">
+            Save Student
+          </button>
         </form>
       )}
 
-      {/* Search + Filter bar */}
-      <div style={{ display: 'flex', gap: '10px', marginBottom: '15px' }}>
+      <div className="flex gap-3 mb-4">
         <input
           placeholder="Search by name or roll number..."
           value={searchTerm}
           onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
-          style={{ flex: 1, padding: '8px' }}
+          className="flex-1 px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
         <select
           value={departmentFilter}
           onChange={(e) => { setDepartmentFilter(e.target.value); setCurrentPage(1); }}
-          style={{ padding: '8px' }}
+          className="px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
         >
           <option value="">All Departments</option>
           {departments.map((d) => <option key={d} value={d}>{d}</option>)}
         </select>
       </div>
 
-      <table border="1" cellPadding="8" style={{ borderCollapse: 'collapse', width: '100%' }}>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Roll No</th>
-            <th>Department</th>
-            <th>Semester</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {paginatedStudents.length === 0 && (
-            <tr><td colSpan="6" style={{ textAlign: 'center' }}>No students found</td></tr>
-          )}
-          {paginatedStudents.map((s) => (
-            <tr key={s._id}>
-              <td>{s.userId?.name}</td>
-              <td>{s.userId?.email}</td>
-              <td>{s.rollNumber}</td>
-              <td>{s.department}</td>
-              <td>{s.semester}</td>
-              <td>
-                <button onClick={() => handleDelete(s._id)}>Delete</button>
-              </td>
+      <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <table className="w-full text-sm">
+          <thead className="bg-slate-100 text-slate-600 text-left">
+            <tr>
+              <th className="px-4 py-3">Name</th>
+              <th className="px-4 py-3">Email</th>
+              <th className="px-4 py-3">Roll No</th>
+              <th className="px-4 py-3">Department</th>
+              <th className="px-4 py-3">Semester</th>
+              <th className="px-4 py-3">Actions</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {paginatedStudents.length === 0 && (
+              <tr><td colSpan="6" className="text-center py-6 text-slate-400">No students found</td></tr>
+            )}
+            {paginatedStudents.map((s) => (
+              <tr key={s._id} className="border-t border-slate-100 hover:bg-slate-50">
+                <td className="px-4 py-3">{s.userId?.name}</td>
+                <td className="px-4 py-3">{s.userId?.email}</td>
+                <td className="px-4 py-3">{s.rollNumber}</td>
+                <td className="px-4 py-3">{s.department}</td>
+                <td className="px-4 py-3">{s.semester}</td>
+                <td className="px-4 py-3">
+                  <button onClick={() => handleDelete(s._id)} className="text-red-600 hover:text-red-800 font-medium">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
-      {/* Pagination controls */}
       {totalPages > 1 && (
-        <div style={{ marginTop: '15px', display: 'flex', gap: '8px', alignItems: 'center' }}>
+        <div className="flex gap-3 items-center mt-4">
           <button
             disabled={currentPage === 1}
             onClick={() => setCurrentPage((p) => p - 1)}
+            className="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm disabled:opacity-40"
           >
             Previous
           </button>
-          <span>Page {currentPage} of {totalPages}</span>
+          <span className="text-sm text-slate-600">Page {currentPage} of {totalPages}</span>
           <button
             disabled={currentPage === totalPages}
             onClick={() => setCurrentPage((p) => p + 1)}
+            className="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm disabled:opacity-40"
           >
             Next
           </button>

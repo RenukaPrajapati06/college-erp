@@ -47,57 +47,67 @@ const MarkAttendance = () => {
 
   return (
     <div>
-      <h2>Mark Attendance</h2>
-      <div style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
+      <h2 className="text-2xl font-bold text-slate-800 mb-6">Mark Attendance</h2>
+
+      <div className="flex gap-3 mb-6">
         <input
           type="text"
           placeholder="Subject"
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
+          className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
         <input
           type="date"
           value={date}
           onChange={(e) => setDate(e.target.value)}
+          className="px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
 
-      <table border="1" cellPadding="8" style={{ borderCollapse: 'collapse', width: '100%' }}>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Roll No</th>
-            <th>Present</th>
-            <th>Absent</th>
-          </tr>
-        </thead>
-        <tbody>
-          {students.map((s) => (
-            <tr key={s._id}>
-              <td>{s.userId?.name}</td>
-              <td>{s.rollNumber}</td>
-              <td>
-                <input
-                  type="radio"
-                  name={`att-${s._id}`}
-                  checked={attendance[s._id] === 'present'}
-                  onChange={() => handleStatusChange(s._id, 'present')}
-                />
-              </td>
-              <td>
-                <input
-                  type="radio"
-                  name={`att-${s._id}`}
-                  checked={attendance[s._id] === 'absent'}
-                  onChange={() => handleStatusChange(s._id, 'absent')}
-                />
-              </td>
+      <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden max-w-2xl">
+        <table className="w-full text-sm">
+          <thead className="bg-slate-100 text-slate-600 text-left">
+            <tr>
+              <th className="px-4 py-3">Name</th>
+              <th className="px-4 py-3">Roll No</th>
+              <th className="px-4 py-3 text-center">Present</th>
+              <th className="px-4 py-3 text-center">Absent</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {students.map((s) => (
+              <tr key={s._id} className="border-t border-slate-100">
+                <td className="px-4 py-3">{s.userId?.name}</td>
+                <td className="px-4 py-3">{s.rollNumber}</td>
+                <td className="px-4 py-3 text-center">
+                  <input
+                    type="radio"
+                    name={`att-${s._id}`}
+                    checked={attendance[s._id] === 'present'}
+                    onChange={() => handleStatusChange(s._id, 'present')}
+                    className="accent-green-600 w-4 h-4"
+                  />
+                </td>
+                <td className="px-4 py-3 text-center">
+                  <input
+                    type="radio"
+                    name={`att-${s._id}`}
+                    checked={attendance[s._id] === 'absent'}
+                    onChange={() => handleStatusChange(s._id, 'absent')}
+                    className="accent-red-600 w-4 h-4"
+                  />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
-      <button onClick={handleSubmit} style={{ marginTop: '20px', padding: '10px 20px' }}>
+      <button
+        onClick={handleSubmit}
+        className="mt-6 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg font-medium transition"
+      >
         Submit Attendance
       </button>
     </div>

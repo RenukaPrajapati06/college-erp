@@ -46,22 +46,38 @@ const MyAssignments = () => {
 
   return (
     <div>
-      <h2>My Assignments</h2>
-      {assignments.map((a) => (
-        <div key={a._id} style={{ border: '1px solid #ccc', padding: '15px', marginBottom: '10px' }}>
-          <h4>{a.title}</h4>
-          <p>{a.description}</p>
-          <p><strong>Subject:</strong> {a.subject} | <strong>Due:</strong> {new Date(a.dueDate).toLocaleDateString()}</p>
+      <h2 className="text-2xl font-bold text-slate-800 mb-6">My Assignments</h2>
+      <div className="space-y-4 max-w-2xl">
+        {assignments.map((a) => (
+          <div key={a._id} className="bg-white border border-slate-200 rounded-xl shadow-sm p-5">
+            <h4 className="font-semibold text-slate-800">{a.title}</h4>
+            <p className="text-slate-600 mt-1">{a.description}</p>
+            <p className="text-sm text-slate-500 mt-2">
+              <strong>Subject:</strong> {a.subject} | <strong>Due:</strong> {new Date(a.dueDate).toLocaleDateString()}
+            </p>
 
-          <input
-            type="file"
-            onChange={(e) => handleFileChange(a._id, e.target.files[0])}
-          />
-          <button onClick={() => handleSubmit(a._id)} style={{ marginLeft: '10px' }}>
-            Submit
-          </button>
-        </div>
-      ))}
+        <div className="flex items-center gap-3 mt-4">
+              <input
+                type="file"
+                onChange={(e) => handleFileChange(a._id, e.target.files[0])}
+                className="text-sm text-slate-600
+                  file:mr-3 file:py-2 file:px-4
+                  file:rounded-lg file:border-0
+                  file:text-sm file:font-medium
+                  file:bg-slate-100 file:text-slate-700
+                  hover:file:bg-slate-200
+                  border border-slate-300 rounded-lg px-1 py-1"
+              />
+              <button
+                onClick={() => handleSubmit(a._id)}
+                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition"
+              >
+                Submit
+              </button>
+            </div>   
+          </div>
+        ))}
+      </div>
     </div>
   );
 };

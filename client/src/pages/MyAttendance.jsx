@@ -18,35 +18,39 @@ const MyAttendance = () => {
     fetchAttendance();
   }, []);
 
-  if (!data) return <p>Loading...</p>;
+  if (!data) return <p className="text-slate-500">Loading...</p>;
 
   return (
     <div>
-      <h2>My Attendance</h2>
-      <p style={{ fontSize: '18px', fontWeight: 'bold' }}>
-        Overall: {data.percentage}% ({data.present}/{data.total} classes)
-      </p>
+      <h2 className="text-2xl font-bold text-slate-800 mb-6">My Attendance</h2>
 
-      <table border="1" cellPadding="8" style={{ borderCollapse: 'collapse', width: '100%', marginTop: '20px' }}>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Subject</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.records.map((r) => (
-            <tr key={r._id}>
-              <td>{new Date(r.date).toLocaleDateString()}</td>
-              <td>{r.subject}</td>
-              <td style={{ color: r.status === 'present' ? 'green' : 'red' }}>
-                {r.status}
-              </td>
+      <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 max-w-md mb-6">
+        <h3 className="text-3xl font-bold text-blue-600">{data.percentage}%</h3>
+        <p className="text-slate-500 text-sm mt-1">Overall attendance ({data.present}/{data.total} classes)</p>
+      </div>
+
+      <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden max-w-2xl">
+        <table className="w-full text-sm">
+          <thead className="bg-slate-100 text-slate-600 text-left">
+            <tr>
+              <th className="px-4 py-3">Date</th>
+              <th className="px-4 py-3">Subject</th>
+              <th className="px-4 py-3">Status</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {data.records.map((r) => (
+              <tr key={r._id} className="border-t border-slate-100">
+                <td className="px-4 py-3">{new Date(r.date).toLocaleDateString()}</td>
+                <td className="px-4 py-3">{r.subject}</td>
+                <td className={`px-4 py-3 font-medium ${r.status === 'present' ? 'text-green-600' : 'text-red-600'}`}>
+                  {r.status}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };

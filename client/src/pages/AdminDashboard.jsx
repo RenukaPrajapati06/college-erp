@@ -35,24 +35,24 @@ const AdminDashboard = () => {
 
   return (
     <div>
-      <h2>Admin Dashboard</h2>
-      <p>Welcome, {user?.name}</p>
+  <h2 className="text-2xl font-bold text-slate-800 mb-1">Admin Dashboard</h2>
+  <p className="text-slate-500 mb-6">Welcome, {user?.name}</p>
 
       {/* Summary cards */}
-      <div style={{ display: 'flex', gap: '20px', marginBottom: '30px' }}>
-        <div style={{ background: '#f1f5f9', padding: '20px', borderRadius: '8px', flex: 1 }}>
-          <h3>{stats.totalStudents}</h3>
-          <p>Total Students</p>
-        </div>
-        <div style={{ background: '#f1f5f9', padding: '20px', borderRadius: '8px', flex: 1 }}>
-          <h3>{stats.totalFaculty}</h3>
-          <p>Total Faculty</p>
-        </div>
-        <div style={{ background: '#f1f5f9', padding: '20px', borderRadius: '8px', flex: 1 }}>
-          <h3>{stats.defaulters.length}</h3>
-          <p>Attendance Defaulters (&lt;75%)</p>
-        </div>
-      </div>
+     <div className="grid grid-cols-3 gap-5 mb-8">
+  <div className="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+    <h3 className="text-3xl font-bold text-blue-600">{stats.totalStudents}</h3>
+    <p className="text-slate-500 text-sm mt-1">Total Students</p>
+  </div>
+  <div className="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+    <h3 className="text-3xl font-bold text-green-600">{stats.totalFaculty}</h3>
+    <p className="text-slate-500 text-sm mt-1">Total Faculty</p>
+  </div>
+  <div className="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+    <h3 className="text-3xl font-bold text-red-500">{stats.defaulters.length}</h3>
+    <p className="text-slate-500 text-sm mt-1">Attendance Defaulters (&lt;75%)</p>
+  </div>
+</div> 
 
       <div style={{ display: 'flex', gap: '40px', flexWrap: 'wrap' }}>
         {/* Pie chart: Overall attendance */}
@@ -100,34 +100,36 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      {/* Defaulters list */}
-      <div style={{ marginTop: '30px' }}>
-        <h4>Attendance Defaulters (below 75%)</h4>
+   {/* Defaulters list */}
+      <div className="mt-8">
+        <h4 className="font-semibold text-slate-800 mb-3">Attendance Defaulters (below 75%)</h4>
         {stats.defaulters.length === 0 ? (
-          <p>No defaulters — great attendance overall!</p>
+          <p className="text-slate-500">No defaulters — great attendance overall!</p>
         ) : (
-          <table border="1" cellPadding="8" style={{ borderCollapse: 'collapse', width: '100%' }}>
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Roll No</th>
-                <th>Department</th>
-              </tr>
-            </thead>
-            <tbody>
-              {stats.defaulters.map((d) => (
-                <tr key={d._id}>
-                  <td>{d.userId?.name}</td>
-                  <td>{d.userId?.email}</td>
-                  <td>{d.rollNumber}</td>
-                  <td>{d.department}</td>
+          <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden max-w-3xl">
+            <table className="w-full text-sm">
+              <thead className="bg-red-50 text-red-700 text-left">
+                <tr>
+                  <th className="px-4 py-3">Name</th>
+                  <th className="px-4 py-3">Email</th>
+                  <th className="px-4 py-3">Roll No</th>
+                  <th className="px-4 py-3">Department</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {stats.defaulters.map((d) => (
+                  <tr key={d._id} className="border-t border-slate-100">
+                    <td className="px-4 py-3">{d.userId?.name}</td>
+                    <td className="px-4 py-3">{d.userId?.email}</td>
+                    <td className="px-4 py-3">{d.rollNumber}</td>
+                    <td className="px-4 py-3">{d.department}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
-      </div>
+      </div>   
     </div>
   );
 };
