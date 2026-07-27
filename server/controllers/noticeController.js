@@ -1,4 +1,6 @@
 const Notice = require('../models/Notice');
+const sendEmail = require('../config/emailConfig');
+const User = require('../models/User');
 
 // Post a notice (admin or faculty)
 exports.createNotice = async (req, res) => {
@@ -13,6 +15,19 @@ exports.createNotice = async (req, res) => {
     });
 
     await notice.save();
+
+    // Send email to relevant users (don't block response)
+    const filter = targetRole && targetRole !== 'all' ? { role: targetRole } : {};
+    const recipients = await User.find(filter);
+
+    for (const user of recipients) {
+      sendEmail(
+        user.email,
+        `New Notice: ${title}`,
+        `Hi ${user.name},\n\n${description}\n\nRegards,\nCollege ERP`
+      );
+    }
+
     res.status(201).json({ message: 'Notice posted successfully', notice });
   } catch (error) {
     res.status(500).json({ message: 'Server error', error: error.message });

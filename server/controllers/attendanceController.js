@@ -1,12 +1,13 @@
 const Attendance = require('../models/Attendance');
 const Student = require('../models/Student');
 const Faculty = require('../models/Faculty');
+const sendEmail = require('../config/emailConfig');
+const User = require('../models/User');
 
 // Faculty marks attendance for multiple students at once
 exports.markAttendance = async (req, res) => {
   try {
     const { subject, date, records } = req.body;
-    // records = [{ studentId, status }, ...]
 
     const faculty = await Faculty.findOne({ userId: req.user.id });
     if (!faculty) return res.status(404).json({ message: 'Faculty profile not found' });
@@ -20,6 +21,19 @@ exports.markAttendance = async (req, res) => {
     }));
 
     await Attendance.insertMany(attendanceDocs);
+
+    // Send email to absent students (don't block the response on this)
+    const absentRecords = records.filter((r) => r.status === 'absent');
+    for (const r of absentRecords) {
+      const student = await Student.findById(r.studentId).populate('userId', 'name email');
+      if (student?.userId?.email) {
+        sendEmail(
+          student.userId.email,
+          `Absence Recorded - ${subject}`,
+          `Hi ${student.userId.name},\n\nYou were marked absent for ${subject} on ${date}.\n\nRegards,\nCollege ERP`
+        );
+      }
+    }
 
     res.status(201).json({ message: 'Attendance marked successfully' });
   } catch (error) {
